@@ -1,0 +1,100 @@
+<html>
+    <head>
+        <title>Lift Tracker - Milestone 1</title>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>
+            Lift Tracker
+        </h1>
+        <form id="lift-form">
+            <label>
+             Exercise:
+            <select id="exercise" required>
+                <option value="">-- Select an exercise --</option>
+                <option>Bench Press</option>
+                <option>Machine Bench Press</option>
+                <option>Incline Bench Press</option>
+                <option>Incline Machine Bench Press</option>
+                <option>Chest Flies</option>
+                <option>Ab Crunch Machine</option>
+                <option>Cable Curl</option>
+                <option>Hammer Curl Weights</option>
+                <option>Strict Curl</option>
+                <option>Lateral Pull-Down</option>
+                <option>One arm-lat pull down</option>
+                <option>Mid lateral row</option>
+                <option>Pull Ups</option>
+                <option>Push Ups</option>
+                <option>Squats</option>
+                <option>Squat Rack Squatting</option>
+                <option>Leg Press</option>
+                <option>Leg Extension</option>
+                <option>Hamstring Curl</option>
+                <option>Shoulder Press</option>
+                <option>Lateral Raise</option>
+                <option>Front Raise</option>
+                <option>JM Press</option>
+                <option>Tricep Pulldown</option>
+                <option>Dips</option>
+            </select>
+        </label>
+        <br>
+        <label>
+            Weight:
+            <input type="number" id="weight" min="0" required>
+                <br>
+        </label>
+        <label>
+            Reps:
+            <input type="number" id="reps" min="1" required>
+                <br>
+        </label>
+        <label>
+            Date:
+            <input type="date" id="date">
+                <br>
+        </label>
+        <button type="submit">
+            Add Set
+            <br>
+        </button>
+    </form>
+    <table id="log-table">
+        <thead>
+            <tr>
+                <th>
+                    Date
+                </th>
+                <th>
+                    Exercise
+                </th>
+                <th>
+                    Weight
+                </th>
+                <th>
+                    Reps
+                </th>
+            </tr>
+        </thead>
+        <tbody id="log-body">
+        </tbody>
+    </table>
+    <table id="daily-table">
+        <thead>
+            <tr>
+                <th>
+                    Date
+                </th>
+                <th>
+                    Total Volume
+                </th>
+            </tr>
+        </thead>
+        <tbody id="daily-body">
+        </tbody>
+    </table>
+    <script src="app.js"></script>
+    </body>
+</html>
