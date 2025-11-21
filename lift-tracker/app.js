@@ -23,8 +23,8 @@ function renderLogs() {
         let exerciseCell = document.createElement("td");
         let weightCell = document.createElement("td");
         let repsCell = document.createElement("td");
-        let deleteCell = document.createElement("td");
         let deleteBtn = document.createElement("button");
+        let deleteCell = document.createElement("td");
         deleteBtn.textContent = "X";
         deleteBtn.addEventListener("click", function() {
         logs.splice(i, 1);
@@ -33,7 +33,6 @@ function renderLogs() {
         renderDailySummary();
         });
         deleteCell.appendChild(deleteBtn);
-        row.appendChild(deleteCell);
         dateCell.textContent = entry.date;
         exerciseCell.textContent = entry.exercise;
         weightCell.textContent = entry.weight;
@@ -42,6 +41,7 @@ function renderLogs() {
         row.appendChild(exerciseCell);
         row.appendChild(weightCell);
         row.appendChild(repsCell);
+        row.appendChild(deleteCell);
         logBody.appendChild(row);
     }
 }
@@ -75,12 +75,33 @@ function renderDailySummary() {
         let row = document.createElement("tr");
         let dateCell = document.createElement("td");
         let volumeCell = document.createElement("td");
+        let rankCell = document.createElement("td");
+        let rank = calculateRank(entry.totalVolume);
+        rankCell.textContent = rank;
         dateCell.textContent = entry.date;
         volumeCell.textContent = entry.totalVolume;
         row.appendChild(dateCell);
         row.appendChild(volumeCell);
+        row.appendChild(rankCell);
         dailyBody.appendChild(row);
     }
+}
+function calculateRank(totalVolume) {
+    let rank = ""
+    if (totalVolume < 2000) {
+        rank = "Common";
+    } else if (totalVolume < 5000) {
+        rank = "Uncommon";
+    } else if (totalVolume < 10000) {
+        rank = "Rare";
+    } else if (totalVolume < 15000) {
+        rank = "Epic"
+    } else if (totalVolume < 20000) {
+        rank = "Legendary"
+    } else {
+        rank = "Mythic"
+    }
+    return rank;
 }
 // action listeners
 liftForm.addEventListener("submit", function(event) {
