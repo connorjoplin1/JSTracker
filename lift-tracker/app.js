@@ -25,7 +25,8 @@ function renderLogs() {
         let repsCell = document.createElement("td");
         let deleteBtn = document.createElement("button");
         let deleteCell = document.createElement("td");
-        deleteBtn.textContent = "X";
+        deleteBtn.textContent = "✖";
+        deleteBtn.classList.add("delete-btn");
         deleteBtn.addEventListener("click", function() {
         logs.splice(i, 1);
         convertArrayToString();
@@ -65,6 +66,9 @@ function buildDailySummary() {
     };
     summary.push(final);
     }
+    summary.sort(function(a, b) {
+    return a.date.localeCompare(b.date);
+    });
     return summary;
 }
 function renderDailySummary() {
@@ -76,13 +80,23 @@ function renderDailySummary() {
         let dateCell = document.createElement("td");
         let volumeCell = document.createElement("td");
         let rankCell = document.createElement("td");
+        let changeCell = document.createElement("td");
         let rank = calculateRank(entry.totalVolume);
         rankCell.textContent = rank;
         dateCell.textContent = entry.date;
         volumeCell.textContent = entry.totalVolume;
+        if (i === 0) {
+        changeCell.textContent = "N/A";
+        } else {
+            let prevEntry = x[i - 1];
+            let change = calculatePercentChange(prevEntry.totalVolume, entry.totalVolume);
+            changeCell.textContent = change;
+        }
+
         row.appendChild(dateCell);
         row.appendChild(volumeCell);
         row.appendChild(rankCell);
+        row.appendChild(changeCell);
         dailyBody.appendChild(row);
     }
 }
@@ -102,6 +116,15 @@ function calculateRank(totalVolume) {
         rank = "Mythic"
     }
     return rank;
+}
+function calculatePercentChange(previous, current) {
+    if (previous <= 0) {
+        return "N/A";
+    }
+    let diff = current - previous;
+    let divide = diff / previous;
+    let multi = Math.round(divide * 100);
+    return multi + "%";
 }
 // action listeners
 liftForm.addEventListener("submit", function(event) {
